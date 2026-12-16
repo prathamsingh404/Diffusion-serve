@@ -1,0 +1,7 @@
+model: tiny-a2d-mdlm
+count: 8
+deadline: 2.0
+rates: [4, 12]
+modes: [sequential, fifo, fixed, bucket, memory]
+repeats: 3
+seed: 42
