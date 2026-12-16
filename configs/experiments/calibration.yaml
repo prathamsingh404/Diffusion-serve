@@ -1,0 +1,14 @@
+model: tiny-a2d-mdlm
+dataset: configs/workloads/pilot.yaml
+seed: 42
+repeats: 3
+length: 16
+floor: 0.5
+policies:
+  reference: {policy: reference, steps: 16}
+  reduced: {policy: reference, steps: 4}
+  threshold: {policy: threshold, steps: 8, threshold: 0.8}
+  stable: {policy: stability, steps: 8, threshold: 0.8}
+  fixed: {policy: fixed, steps: 4}
+  entropy: {policy: entropy, steps: 4}
+  rank: {policy: rank, steps: 4}
