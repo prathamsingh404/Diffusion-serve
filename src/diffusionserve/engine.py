@@ -7,6 +7,7 @@ import torch
 
 from .memory import Guard, guarded
 from .models import attention
+from .policies import score, select
 from .state import EDGES, transfers
 from .telemetry import Timer, record, sync
 
@@ -83,34 +84,66 @@ def execute(a, rs):
         active = torch.zeros_like(valid)
         for i, start in enumerate(starts):
             active[i, start + offset : start + offset + width] = True
+        last = streak_prev = None
+        resolved = set()
         for k in transfers(width, per):
             rows = [
                 i
                 for i, r in enumerate(rs)
-                if not done[i] and r.status == "DENOISING" and r.check()
+                if i not in resolved
+                and not done[i]
+                and r.status == "DENOISING"
+                and r.check()
             ]
             if not rows:
-                return
+                break
             timer = Timer(s.device, o.trace != "off")
             timers.append(timer)
             t = timer.mark()
             out = a.forward(x[:, :limit], mask[:, :, :limit, :limit], pos[:, :limit])
             logits = a.project(out.last_hidden_state)
             t = timer.add("forward_ms", t)
-            pred = logits.argmax(-1)
-            conf = logits.softmax(-1).gather(-1, pred.unsqueeze(-1)).squeeze(-1)
+            pred, conf, rank = score(logits, o.policy)
+            streak = None
+            if o.policy == "stability":
+                streak = (
+                    torch.ones_like(pred)
+                    if last is None
+                    else torch.where(pred == last, streak_prev + 1, 1)
+                )
+                last, streak_prev = pred, streak
             if not torch.isfinite(conf).all():
                 raise FloatingPointError("nonfinite output")
             del logits, out
             eligible = active[:, :limit] & x[:, :limit].eq(s.mask)
-            scores = conf.masked_fill(~eligible, -torch.inf)
+
             t = timer.add("confidence_ms", t)
             for i in rows:
                 r = rs[i]
                 r.step += 1
                 r.block = block
                 begin = prefix + offset if s.block else 0
-                idx = scores[i, begin:].topk(k).indices + begin
+                allowed = eligible[i, begin:]
+                amount = k
+                if o.policy in ("threshold", "adaptive", "stability"):
+                    count = int(allowed.sum())
+                    amount = min(k, count)
+                idx = (
+                    select(
+                        o,
+                        rank[i, begin:],
+                        conf[i, begin:],
+                        allowed,
+                        None if streak is None else streak[i, begin:],
+                        amount,
+                    )
+                    + begin
+                )
+                if (
+                    o.policy in ("threshold", "adaptive", "stability")
+                    and len(idx) == count
+                ):
+                    resolved.add(i)
                 x[i, idx] = pred[i, idx]
                 t = timer.add("sampling_ms", t)
                 record(
@@ -127,7 +160,7 @@ def execute(a, rs):
                 )
                 t = timer.mark()
         for i, r in enumerate(rs):
-            if s.block and s.eos in x[i, prefix:limit]:
+            if (s.block or o.policy == "adaptive") and s.eos in x[i, prefix:limit]:
                 done[i] = True
         for r in rs:
             if "first_block_ms" not in r.metrics:

@@ -20,3 +20,5 @@ telemetry.py and engine hooks use CUDA events and explicit diagnostic synchroniz
 ## Phase 5 · Experimentally validated for measured shapes
 memory.py, profile.py and tests/test_guard.py. 15 CPU tests passed, including injected OOM and concurrent reservations. 117 CUDA attempts, 105 completed, 12 conservatively rejected. See results/raw/memory/analysis.json. No physical OOM claim. The empirical envelope ties the analytical upper estimate, with high overprediction. Nearest neighbor underpredicts by up to 628,398,592 bytes. Unknown feasibility on rejected shapes.
 Architecture review 3–5: preserve architecture masks, benchmark without detailed tracing. NVML readings are snapshots. Retain explicit headroom for allocator uncertainty. No change to hypotheses or reference identity.
+## Phase 6 · Tested · PASS for software
+policies.py uses stable float reductions and forced progress. Threshold and stability expand a scheduled minimum. CPU checks 22 passed including saturated logits and all MDLM modes. Compare real task scores in the pilot. BD3 is restricted to the documented 32 positions.

@@ -24,7 +24,14 @@ class Options:
     seed: int = 42
     trace: str = "request"
 
+    threshold: float = 0.9
+    window: int = 2
+
     def validate(self, s):
+        if not 0 <= self.threshold <= 1 or self.window < 1:
+            raise ValueError("invalid policy parameter")
+        if self.policy == "adaptive" and not s.block:
+            raise ValueError("requires block architecture")
         if not (
             0 < self.length <= s.context
             and 0 < self.steps <= s.context
@@ -33,9 +40,19 @@ class Options:
             raise ValueError("length, steps or block outside supported range")
         if s.block and self.block != 32:
             raise ValueError("verified BD3 block size is 32")
-        if (
-            self.trace not in ("off", "request", "step", "detailed")
-            or self.policy != "reference"
+        if self.trace not in (
+            "off",
+            "request",
+            "step",
+            "detailed",
+        ) or self.policy not in (
+            "reference",
+            "fixed",
+            "rank",
+            "threshold",
+            "stability",
+            "entropy",
+            "adaptive",
         ):
             raise ValueError("unsupported mode")
 
@@ -110,8 +127,8 @@ def transfers(width, steps):
 
     for t in range(steps, 0, -1):
         ratio = float(
-            np.float32(1 - np.float32(1 - (t - 1) / steps))
-            / np.float32(1 - np.float32(1 - t / steps))
+            np.float32(1 - (np.float32(1) - np.float32((t - 1) / steps)))
+            / np.float32(1 - (np.float32(1) - np.float32(t / steps)))
         )
         k = round(width * (1 - ratio))
         if k:
