@@ -1,0 +1,47 @@
+{
+  "os": "Windows-10-10.0.29728-SP0",
+  "python": "3.11.16",
+  "torch": "2.14.1+cu130",
+  "runtime": "13.0",
+  "cuda": true,
+  "packages": {
+    "transformers": "4.57.0",
+    "triton": null,
+    "triton-windows": null,
+    "flash-attn": null,
+    "xformers": null,
+    "nvidia-ml-py": "13.620.70",
+    "safetensors": "0.8.0"
+  },
+  "model_api_match": true,
+  "ram": 24841998336,
+  "available_ram": 11149819904,
+  "disk_free": 289508892672,
+  "nvcc": null,
+  "compilers": [
+    "gcc"
+  ],
+  "smi": "name, driver_version, memory.used [MiB], power.limit [W]\nNVIDIA GeForce RTX 5050 Laptop GPU, 621.40, 0 MiB, [N/A]",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "capability": [
+    12,
+    0
+  ],
+  "architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "native": true,
+  "free": 7413432320,
+  "total": 8518369280,
+  "torch.float16": true,
+  "torch.bfloat16": true,
+  "torch.float32": true,
+  "SDPBackend.MATH": true,
+  "SDPBackend.FLASH_ATTENTION": "No available kernel. Aborting execution.",
+  "SDPBackend.EFFICIENT_ATTENTION": true
+}
