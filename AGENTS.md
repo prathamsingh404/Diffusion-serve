@@ -1,0 +1,2 @@
+# DiffusionServe
+Read PROJECT_SPEC.md, docs/PROJECT_SPEC.md, docs/implementation_status.md, docs/research_log.md and docs/decision_log.md before changing major subsystems. Review every two or three tasks, compare with pinned upstream and rerun affected tests. Preserve negative results, measured hardware and immutable splits. Mark blocked experiments honestly. Never run generated code or import remote model code. Obtain explicit authorization for publication.

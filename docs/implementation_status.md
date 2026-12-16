@@ -1,0 +1,8 @@
+# Build ledger
+Five work packages with acceptance gates in PROJECT_SPEC.md
+1. Research, doctor, official trained checkpoint and measured output (0–1, in progress)
+2. Architecture capabilities, state invariants, upstream parity and reconstructible traces (2–4, planned)
+3. Budget enforcement, policy comparisons and split calibration (5–7, planned)
+4. Projection parity, cache boundaries, batching and service lifecycle (8–11, planned)
+5. Matched baselines, experiments, analysis, audit and reproducible release (12, planned)
+
