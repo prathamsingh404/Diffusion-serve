@@ -1,0 +1,66 @@
+{
+  "duration": 3.4848093999999037,
+  "mode": "fixed",
+  "rate": 10,
+  "bursty": true,
+  "rep": 0,
+  "rows": [
+    {
+      "arrival": 0.0,
+      "priority": 0,
+      "status": "CANCELLED",
+      "reason": "timeout",
+      "metrics": {
+        "tokenization_ms": 0.5374000002120738,
+        "prompt_tokens": 66,
+        "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+        "requested": 8,
+        "cost": 296,
+        "estimated_bytes": 183090544,
+        "wait_ms": 19.57710000078805,
+        "before": {
+          "rss": 798814208,
+          "free": 6373244928,
+          "device_used": 2145124352,
+          "allocated": 996321792,
+          "reserved": 1040187392,
+          "nvml_used": 1817083904,
+          "temperature": 55,
+          "watts": 18.151
+        },
+        "estimate": {
+          "logits": 22486528,
+          "probability": 44973056,
+          "activations": 3220480,
+          "attention": 328560,
+          "temporary": 112081920,
+          "cache": 0
+        },
+        "predicted": 183090544,
+        "weights": 988065536,
+        "total": 74,
+        "batch": 1,
+        "admission": "admit",
+        "mask": 151665,
+        "queue_ms": 57.77250000028289,
+        "first_block_ms": 3426.4075999999477
+      },
+      "correct": false
+    },
+    {
+      "arrival": 0.0,
+      "priority": 1,
+      "status": "CANCELLED",
+      "reason": "timeout",
+      "metrics": {
+        "tokenization_ms": 0.5136999998285319,
+        "prompt_tokens": 66,
+        "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+        "requested": 16,
+        "cost": 328,
+        "estimated_bytes": 195668464
+      },
+      "correct": false
+    }
+  ]
+}

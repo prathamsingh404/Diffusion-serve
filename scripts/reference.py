@@ -120,7 +120,7 @@ def run(arch, location, n=32, steps=16, block=32, untied=False):
         )
         del out
     Path("results").mkdir(exist_ok=True)
-    suffix = "-untied" if untied else ""
+    suffix = ("-untied" if untied else "") + ("-full" if n == 128 else "")
     Path(f"results/reference-{arch}{suffix}.json").write_text(
         json.dumps(data, indent=1)
     )
