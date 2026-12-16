@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this software with the exact commit and the experiment manifest."
+title: "DiffusionServe: A Memory-Budgeted and Quality-Calibrated Runtime for Diffusion Language Models"
+authors:
+  - name: "DiffusionServe contributors"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/prathamsingh404/Diffusion-serve"
