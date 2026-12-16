@@ -1,0 +1,8 @@
+model: tiny-a2d-mdlm
+ids: [2, 13, 23, 27, 28]
+length: 64
+steps: 32
+seed: 42
+fuel: 2000000000
+memory: 134217728
+

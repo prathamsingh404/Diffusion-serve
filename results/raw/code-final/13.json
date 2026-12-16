@@ -1,0 +1,69 @@
+{
+  "id": "HumanEval/13",
+  "outcome": "failed",
+  "raw": "```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    return gcd(a, b)\n```",
+  "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    return gcd(a, b)",
+  "metrics": {
+    "tokenization_ms": 1.2141999977757223,
+    "prompt_tokens": 108,
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "requested": 64,
+    "before": {
+      "rss": 1853784064,
+      "free": 6192889856,
+      "device_used": 2325479424,
+      "allocated": 1029876224,
+      "reserved": 1189085184,
+      "nvml_used": 1551994880,
+      "temperature": 52,
+      "watts": 34.681
+    },
+    "estimate": {
+      "logits": 52265984,
+      "probability": 104531968,
+      "activations": 7485440,
+      "attention": 1775040,
+      "temporary": 171640832,
+      "cache": 0
+    },
+    "predicted": 337699264,
+    "weights": 988065536,
+    "total": 172,
+    "batch": 1,
+    "admission": "admit",
+    "mask": 151665,
+    "queue_ms": 15.451500003109686,
+    "first_block_ms": 930.8406999989529,
+    "committed": 64,
+    "first_stable_ms": 2074.7836000009556,
+    "validation_ms": 0.7359000010183081,
+    "peak": 1134787584,
+    "reserved_peak": 1189085184,
+    "calls": 32,
+    "cache_hits": 0,
+    "cache_refreshes": 0,
+    "cache_bytes": 0,
+    "actual": 41,
+    "steps": 32,
+    "total_ms": 2092.001299999538,
+    "backbone_ms": 1945.2930908203125,
+    "projection_confidence_ms": 95.78649592399597,
+    "sampling_ms": 23.60240000486374,
+    "forward_ms": 2041.0795867443085
+  },
+  "settings": {
+    "model": "tiny-a2d-mdlm",
+    "ids": [
+      2,
+      13,
+      23,
+      27,
+      28
+    ],
+    "length": 64,
+    "steps": 32,
+    "seed": 42,
+    "fuel": 2000000000,
+    "memory": 134217728
+  }
+}

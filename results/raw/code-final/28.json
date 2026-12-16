@@ -1,0 +1,69 @@
+{
+  "id": "HumanEval/28",
+  "outcome": "passed",
+  "raw": "```python\nfrom typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)\n```",
+  "code": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)",
+  "metrics": {
+    "tokenization_ms": 2.0839999997406267,
+    "prompt_tokens": 93,
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "requested": 64,
+    "before": {
+      "rss": 1854160896,
+      "free": 6192889856,
+      "device_used": 2325479424,
+      "allocated": 1029876224,
+      "reserved": 1189085184,
+      "nvml_used": 1551994880,
+      "temperature": 52,
+      "watts": 34.683
+    },
+    "estimate": {
+      "logits": 47707904,
+      "probability": 95415808,
+      "activations": 6832640,
+      "attention": 1478940,
+      "temporary": 162524672,
+      "cache": 0
+    },
+    "predicted": 313959964,
+    "weights": 988065536,
+    "total": 157,
+    "batch": 1,
+    "admission": "admit",
+    "mask": 151665,
+    "queue_ms": 22.310600001219427,
+    "first_block_ms": 1093.3113999999478,
+    "committed": 64,
+    "first_stable_ms": 2196.974099999352,
+    "validation_ms": 0.9667000012996141,
+    "peak": 1125635584,
+    "reserved_peak": 1189085184,
+    "calls": 32,
+    "cache_hits": 0,
+    "cache_refreshes": 0,
+    "cache_bytes": 0,
+    "actual": 61,
+    "steps": 32,
+    "total_ms": 2222.0918999992136,
+    "backbone_ms": 2066.3470191955566,
+    "projection_confidence_ms": 97.21040034294128,
+    "sampling_ms": 23.99033609032631,
+    "forward_ms": 2163.557419538498
+  },
+  "settings": {
+    "model": "tiny-a2d-mdlm",
+    "ids": [
+      2,
+      13,
+      23,
+      27,
+      28
+    ],
+    "length": 64,
+    "steps": 32,
+    "seed": 42,
+    "fuel": 2000000000,
+    "memory": 134217728
+  }
+}

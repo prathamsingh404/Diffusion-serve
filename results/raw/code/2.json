@@ -1,0 +1,67 @@
+{
+  "id": "HumanEval/2",
+  "outcome": "failed",
+  "raw": "```python\ndef truncate_number(number: float) -> float:\n    \"\"\"int(number)    \"\"\"\n    return int(number)\n\n```\n\n\n<|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+  "code": "def truncate_number(number: float) -> float:\n    \"\"\"int(number)    \"\"\"\n    return int(number)",
+  "metrics": {
+    "tokenization_ms": 17.934399998921435,
+    "prompt_tokens": 121,
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "requested": 64,
+    "before": {
+      "rss": 869490688,
+      "free": 6373244928,
+      "device_used": 2145124352,
+      "allocated": 996321792,
+      "reserved": 1040187392,
+      "nvml_used": 1371639808,
+      "temperature": 54,
+      "watts": 15.062
+    },
+    "estimate": {
+      "logits": 56216320,
+      "probability": 112432640,
+      "activations": 8051200,
+      "attention": 2053500,
+      "temporary": 179541504,
+      "cache": 0
+    },
+    "predicted": 358295164,
+    "weights": 988065536,
+    "total": 185,
+    "batch": 1,
+    "admission": "admit",
+    "mask": 151665,
+    "queue_ms": 29.13960000296356,
+    "first_block_ms": 4611.052699998254,
+    "validation_ms": 92.34350000042468,
+    "peak": 1143534592,
+    "reserved_peak": 1189085184,
+    "calls": 32,
+    "cache_hits": 0,
+    "cache_refreshes": 0,
+    "cache_bytes": 0,
+    "actual": 64,
+    "steps": 32,
+    "total_ms": 5654.538800001319,
+    "backbone_ms": 3818.455410003662,
+    "projection_confidence_ms": 582.3759121894836,
+    "sampling_ms": 416.01675736904144,
+    "forward_ms": 4400.831322193146
+  },
+  "settings": {
+    "model": "tiny-a2d-mdlm",
+    "ids": [
+      2,
+      13,
+      23,
+      27,
+      28
+    ],
+    "length": 64,
+    "steps": 32,
+    "seed": 42,
+    "fuel": 500000000,
+    "memory": 134217728
+  }
+}

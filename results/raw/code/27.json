@@ -1,0 +1,67 @@
+{
+  "id": "HumanEval/27",
+  "outcome": "failed",
+  "raw": "```python\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swap()\n```",
+  "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swap()",
+  "metrics": {
+    "tokenization_ms": 2.1957999997539446,
+    "prompt_tokens": 84,
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "requested": 64,
+    "before": {
+      "rss": 1852874752,
+      "free": 6192889856,
+      "device_used": 2325479424,
+      "allocated": 1029876224,
+      "reserved": 1189085184,
+      "nvml_used": 1551994880,
+      "temperature": 59,
+      "watts": 37.929
+    },
+    "estimate": {
+      "logits": 44973056,
+      "probability": 89946112,
+      "activations": 6440960,
+      "attention": 1314240,
+      "temporary": 157054976,
+      "cache": 0
+    },
+    "predicted": 299729344,
+    "weights": 988065536,
+    "total": 148,
+    "batch": 1,
+    "admission": "admit",
+    "mask": 151665,
+    "queue_ms": 20.355900000140537,
+    "first_block_ms": 823.4247000000323,
+    "validation_ms": 0.8082999993348494,
+    "peak": 1120143360,
+    "reserved_peak": 1189085184,
+    "calls": 32,
+    "cache_hits": 0,
+    "cache_refreshes": 0,
+    "cache_bytes": 0,
+    "actual": 51,
+    "steps": 32,
+    "total_ms": 1951.96759999817,
+    "backbone_ms": 1813.344539642334,
+    "projection_confidence_ms": 90.96777606010437,
+    "sampling_ms": 17.938944071531296,
+    "forward_ms": 1904.3123157024384
+  },
+  "settings": {
+    "model": "tiny-a2d-mdlm",
+    "ids": [
+      2,
+      13,
+      23,
+      27,
+      28
+    ],
+    "length": 64,
+    "steps": 32,
+    "seed": 42,
+    "fuel": 500000000,
+    "memory": 134217728
+  }
+}

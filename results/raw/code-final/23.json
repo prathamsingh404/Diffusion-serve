@@ -1,0 +1,69 @@
+{
+  "id": "HumanEval/23",
+  "outcome": "passed",
+  "raw": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```",
+  "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)",
+  "metrics": {
+    "tokenization_ms": 1.0486999999557156,
+    "prompt_tokens": 79,
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "requested": 64,
+    "before": {
+      "rss": 1854042112,
+      "free": 6192889856,
+      "device_used": 2325479424,
+      "allocated": 1029876224,
+      "reserved": 1189085184,
+      "nvml_used": 1551994880,
+      "temperature": 53,
+      "watts": 35.661
+    },
+    "estimate": {
+      "logits": 43453696,
+      "probability": 86907392,
+      "activations": 6223360,
+      "attention": 1226940,
+      "temporary": 154016256,
+      "cache": 0
+    },
+    "predicted": 291827644,
+    "weights": 988065536,
+    "total": 143,
+    "batch": 1,
+    "admission": "admit",
+    "mask": 151665,
+    "queue_ms": 24.490499999956228,
+    "first_block_ms": 964.2306999994616,
+    "committed": 64,
+    "first_stable_ms": 2004.228999998304,
+    "validation_ms": 0.6089000016800128,
+    "peak": 1117093376,
+    "reserved_peak": 1189085184,
+    "calls": 32,
+    "cache_hits": 0,
+    "cache_refreshes": 0,
+    "cache_bytes": 0,
+    "actual": 46,
+    "steps": 32,
+    "total_ms": 2030.1193000013882,
+    "backbone_ms": 1890.174015045166,
+    "projection_confidence_ms": 89.2269115447998,
+    "sampling_ms": 17.834783971309662,
+    "forward_ms": 1979.4009265899658
+  },
+  "settings": {
+    "model": "tiny-a2d-mdlm",
+    "ids": [
+      2,
+      13,
+      23,
+      27,
+      28
+    ],
+    "length": 64,
+    "steps": 32,
+    "seed": 42,
+    "fuel": 2000000000,
+    "memory": 134217728
+  }
+}
