@@ -1,0 +1,152 @@
+{
+  "config": {
+    "model": "tiny-a2d-bd3lm",
+    "dataset": "configs/workloads/pilot.yaml",
+    "seed": 42,
+    "length": 16,
+    "repeats": 3,
+    "evaluation_only": true,
+    "policies": {
+      "reference": {
+        "steps": 16
+      },
+      "uncached": {
+        "steps": 16,
+        "cache": "none"
+      },
+      "adaptive": {
+        "steps": 8,
+        "policy": "adaptive",
+        "threshold": 0.8
+      },
+      "rank": {
+        "steps": 4,
+        "policy": "rank"
+      }
+    }
+  },
+  "dataset": [
+    {
+      "split": "development",
+      "task": "qa",
+      "prompt": "What is two plus one?",
+      "expected": "3"
+    },
+    {
+      "split": "calibration",
+      "task": "json",
+      "prompt": "Return only JSON with key x and value 4.",
+      "expected": {
+        "x": 4
+      }
+    },
+    {
+      "split": "calibration",
+      "task": "json",
+      "prompt": "Write only a JSON object with one field count equal to the integer 27.",
+      "expected": {
+        "count": 27
+      }
+    },
+    {
+      "split": "calibration",
+      "task": "qa",
+      "prompt": "Answer only with a number. What is 1 + 3?",
+      "expected": "4"
+    },
+    {
+      "split": "calibration",
+      "task": "qa",
+      "prompt": "Give only the final integer, no explanation. What is seven times three?",
+      "expected": "21"
+    },
+    {
+      "split": "test",
+      "task": "json",
+      "prompt": "Return only JSON with key y and value 9.",
+      "expected": {
+        "y": 9
+      }
+    },
+    {
+      "split": "test",
+      "task": "json",
+      "prompt": "Write only a JSON object with one field age equal to the integer 31.",
+      "expected": {
+        "age": 31
+      }
+    },
+    {
+      "split": "test",
+      "task": "qa",
+      "prompt": "Answer only with a number. What is 2 + 5?",
+      "expected": "7"
+    },
+    {
+      "split": "test",
+      "task": "qa",
+      "prompt": "Give only the final integer, no explanation. What is six times four?",
+      "expected": "24"
+    }
+  ],
+  "command": [
+    "D:\\Antigravity IDE\\DiffusionServe\\.venv313\\Scripts\\diffserve",
+    "benchmark",
+    "--config",
+    "configs/experiments/block.yaml",
+    "--run-dir",
+    "results/raw/block"
+  ],
+  "hardware": {
+    "os": "Windows-11-10.0.29728-SP0",
+    "python": "3.13.15",
+    "torch": "2.13.0+cu130",
+    "runtime": "13.0",
+    "cuda": true,
+    "packages": {
+      "transformers": "4.57.0",
+      "triton": null,
+      "triton-windows": null,
+      "flash-attn": null,
+      "xformers": null,
+      "nvidia-ml-py": "13.620.70",
+      "safetensors": "0.8.0"
+    },
+    "model_api_match": true,
+    "ram": 24841998336,
+    "available_ram": 11415760896,
+    "disk_free": 289593241600,
+    "nvcc": null,
+    "compilers": [
+      "gcc"
+    ],
+    "smi": "name, driver_version, memory.used [MiB], power.limit [W]\nNVIDIA GeForce RTX 5050 Laptop GPU, 621.40, 0 MiB, [N/A]",
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "architectures": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "native": true,
+    "free": 7413432320,
+    "total": 8518369280,
+    "torch.float16": true,
+    "torch.bfloat16": true,
+    "torch.float32": true,
+    "SDPBackend.MATH": true,
+    "SDPBackend.FLASH_ATTENTION": "No available kernel. Aborting execution.",
+    "SDPBackend.EFFICIENT_ATTENTION": true
+  },
+  "plugged": true,
+  "status": "completed",
+  "git": "d858bd9c952bd69a5a25ecc070d637678fa39359",
+  "load_ms": 6598.428900000727,
+  "weights": 988065536
+}
