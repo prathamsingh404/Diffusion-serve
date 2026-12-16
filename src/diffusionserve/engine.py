@@ -5,12 +5,13 @@ from time import perf_counter
 
 import torch
 
+from .memory import Guard, guarded
 from .models import attention
 from .state import EDGES, transfers
 from .telemetry import Timer, record, sync
 
 
-def generate(adapter, requests):
+def generate(adapter, requests, guard=None):
     if not requests or len({r.options for r in requests}) != 1:
         raise ValueError("incompatible batch")
     try:
@@ -21,7 +22,7 @@ def generate(adapter, requests):
                 r.prepare(adapter)
         live = [r for r in requests if r.status == "QUEUED"]
         if live:
-            execute(adapter, live)
+            guarded(adapter, live, execute, guard or Guard())
     except Exception as e:
         for r in requests:
             if r.status in EDGES:
