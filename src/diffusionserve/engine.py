@@ -7,6 +7,7 @@ import torch
 
 from .models import attention
 from .state import EDGES, transfers
+from .telemetry import Timer, record, sync
 
 
 def generate(adapter, requests):
@@ -42,12 +43,23 @@ def execute(a, rs):
     total = prefix + n + max(len(r.tail) for r in rs)
     if total > s.context:
         raise ValueError("padded context overflow")
+    started = sync(s.device)
+    if s.device == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+    previous = [{} for r in rs]
+    timers = []
     x = torch.full(
         (b, total), s.pad if s.block else s.eos, device=s.device, dtype=torch.long
     )
     valid = torch.zeros_like(x, dtype=torch.bool)
     starts = []
     for i, r in enumerate(rs):
+        r.metrics.update(
+            mask=s.mask,
+            queue_ms=max(
+                0, (started - r.arrival) * 1000 - r.metrics["tokenization_ms"]
+            ),
+        )
         r.move("ADMITTED")
         start = prefix if s.block else len(r.ids)
         starts.append(start)
@@ -78,8 +90,12 @@ def execute(a, rs):
             ]
             if not rows:
                 return
+            timer = Timer(s.device, o.trace != "off")
+            timers.append(timer)
+            t = timer.mark()
             out = a.forward(x[:, :limit], mask[:, :, :limit, :limit], pos[:, :limit])
             logits = a.project(out.last_hidden_state)
+            t = timer.add("forward_ms", t)
             pred = logits.argmax(-1)
             conf = logits.softmax(-1).gather(-1, pred.unsqueeze(-1)).squeeze(-1)
             if not torch.isfinite(conf).all():
@@ -87,6 +103,7 @@ def execute(a, rs):
             del logits, out
             eligible = active[:, :limit] & x[:, :limit].eq(s.mask)
             scores = conf.masked_fill(~eligible, -torch.inf)
+            t = timer.add("confidence_ms", t)
             for i in rows:
                 r = rs[i]
                 r.step += 1
@@ -94,11 +111,26 @@ def execute(a, rs):
                 begin = prefix + offset if s.block else 0
                 idx = scores[i, begin:].topk(k).indices + begin
                 x[i, idx] = pred[i, idx]
-                if o.trace == "detailed":
-                    r.trace.append({"canvas": x[i, :limit].tolist()})
+                t = timer.add("sampling_ms", t)
+                record(
+                    r,
+                    timer,
+                    x[i],
+                    pred[i],
+                    conf[i],
+                    eligible[i],
+                    idx,
+                    limit,
+                    previous[i],
+                    s.mask,
+                )
+                t = timer.mark()
         for i, r in enumerate(rs):
             if s.block and s.eos in x[i, prefix:limit]:
                 done[i] = True
+        for r in rs:
+            if "first_block_ms" not in r.metrics:
+                r.metrics["first_block_ms"] = (sync(s.device) - started) * 1000
         if all(done):
             break
     for i, r in enumerate(rs):
@@ -110,6 +142,7 @@ def execute(a, rs):
             r.reason = "unresolved masks"
             r.move("INCOMPLETE")
             continue
+        validation = perf_counter()
         r.move("VALIDATING")
         if not torch.equal(x[i, frozen[i]], initial[i, frozen[i]]):
             raise RuntimeError("immutable position changed")
@@ -118,8 +151,16 @@ def execute(a, rs):
         visible = ids[: ids.index(s.eos)] if s.eos in ids else ids
         r.text = a.decode(visible)
         r.metrics.update(
+            validation_ms=(perf_counter() - validation) * 1000,
+            peak=torch.cuda.max_memory_allocated() if x.is_cuda else 0,
+            reserved_peak=torch.cuda.max_memory_reserved() if x.is_cuda else 0,
+            calls=len(timers),
             actual=len(visible),
             steps=r.step,
             total_ms=(perf_counter() - r.arrival) * 1000,
         )
+        sync(s.device)
+        for timer in timers:
+            for key, value in timer.totals().items():
+                r.metrics[key] = r.metrics.get(key, 0) + value
         r.move("COMPLETED")
