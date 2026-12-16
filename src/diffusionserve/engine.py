@@ -7,7 +7,8 @@ import torch
 
 from .memory import Guard, guarded
 from .models import attention
-from .policies import score, select
+from .policies import select
+from .projection import reduce_head
 from .state import EDGES, transfers
 from .telemetry import Timer, record, sync
 
@@ -101,9 +102,9 @@ def execute(a, rs):
             timers.append(timer)
             t = timer.mark()
             out = a.forward(x[:, :limit], mask[:, :, :limit, :limit], pos[:, :limit])
-            logits = a.project(out.last_hidden_state)
-            t = timer.add("forward_ms", t)
-            pred, conf, rank = score(logits, o.policy)
+            t = timer.add("backbone_ms", t)
+            eligible = active[:, :limit] & x[:, :limit].eq(s.mask)
+            pred, conf, rank = reduce_head(a, out.last_hidden_state, eligible, o)
             streak = None
             if o.policy == "stability":
                 streak = (
@@ -114,10 +115,9 @@ def execute(a, rs):
                 last, streak_prev = pred, streak
             if not torch.isfinite(conf).all():
                 raise FloatingPointError("nonfinite output")
-            del logits, out
-            eligible = active[:, :limit] & x[:, :limit].eq(s.mask)
+            del out
 
-            t = timer.add("confidence_ms", t)
+            t = timer.add("projection_confidence_ms", t)
             for i in rows:
                 r = rs[i]
                 r.step += 1
@@ -197,4 +197,7 @@ def execute(a, rs):
         for timer in timers:
             for key, value in timer.totals().items():
                 r.metrics[key] = r.metrics.get(key, 0) + value
+        r.metrics["forward_ms"] = r.metrics.get("backbone_ms", 0) + r.metrics.get(
+            "projection_confidence_ms", 0
+        )
         r.move("COMPLETED")

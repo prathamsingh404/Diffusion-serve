@@ -19,7 +19,7 @@ pad: 151643
 precision: bfloat16
 revision: 4bcf3a00ba6ec28d9cf9c3ebc4a5a5dc01c6023c
 sampler: reference
-selective: false
+selective: true
 steps: true
 tokenizer: dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-bd3lm-v0.1
 variable_length: true

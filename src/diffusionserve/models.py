@@ -42,7 +42,7 @@ class Spec:
             "variable_length": self.block,
             "batch": True,
             "hidden_states": True,
-            "selective": False,
+            "selective": True,
         }
 
 

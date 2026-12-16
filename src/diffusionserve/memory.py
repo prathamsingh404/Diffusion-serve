@@ -125,7 +125,21 @@ def guarded(a, rs, execute, guard, retry=True):
         prefix = math.ceil(prefix / o.block) * o.block
     total = prefix + o.length + max(len(r.tail) for r in rs)
     stats = snapshot(s.device == "cuda")
-    parts = estimate(len(rs), total, s.vocab)
+    parts = estimate(
+        len(rs),
+        total,
+        s.vocab,
+        active=min(o.length, o.block)
+        if o.projection in ("selective", "hybrid")
+        else None,
+        chunk=o.chunk if o.projection in ("chunked", "hybrid") else None,
+    )
+    if (
+        o.policy == "entropy"
+        or o.projection in ("stable", "chunked", "hybrid")
+        or o.policy != "reference"
+    ):
+        parts["temporary"] += parts["logits"] * 6
     profiles = [p for p in guard.profiles if p["revision"] == s.revision]
     amount = predict(profiles, len(rs), total, sum(parts.values()), "conservative")
     with guard.reserve(stats, amount) as action:

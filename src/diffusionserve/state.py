@@ -27,7 +27,17 @@ class Options:
     threshold: float = 0.9
     window: int = 2
 
+    projection: str = "dense"
+    chunk: int = 16384
+
     def validate(self, s):
+        if (
+            self.projection not in ("dense", "stable", "selective", "chunked", "hybrid")
+            or self.chunk < 1
+        ):
+            raise ValueError("unsupported projection")
+        if self.policy == "entropy" and self.projection not in ("dense", "selective"):
+            raise ValueError("entropy requires complete distributions")
         if not 0 <= self.threshold <= 1 or self.window < 1:
             raise ValueError("invalid policy parameter")
         if self.policy == "adaptive" and not s.block:
