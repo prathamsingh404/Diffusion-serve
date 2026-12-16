@@ -121,3 +121,29 @@ def choose(table, revision, task, tokens, length, budget, floor, tolerance=0.05)
     if not candidates:
         return None, "infeasible"
     return min(candidates, key=lambda p: p["ms"]), None
+
+
+def select_options(a, prompt, options, task, table, budget, floor):
+    from .state import Options
+
+    if options.policy != "auto":
+        return options, None
+    choice, why = choose(
+        table,
+        a.spec.revision,
+        task,
+        len(a.encode(prompt)),
+        options.length,
+        budget,
+        floor,
+    )
+    if not choice:
+        return Options(
+            length=options.length,
+            steps=options.length,
+            trace=options.trace,
+            seed=options.seed,
+        ), why
+    return Options(
+        **dict(choice["options"], trace=options.trace, seed=options.seed)
+    ), None
