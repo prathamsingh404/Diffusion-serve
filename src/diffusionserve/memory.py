@@ -132,7 +132,8 @@ def guarded(a, rs, execute, guard, retry=True):
         active=min(o.length, o.block)
         if o.projection in ("selective", "hybrid")
         else None,
-        cache=o.cache != "none",
+        cache=o.cache not in ("none", "upstream")
+        or (s.block and o.cache == "upstream"),
         chunk=o.chunk if o.projection in ("chunked", "hybrid") else None,
     )
     if (

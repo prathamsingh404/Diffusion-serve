@@ -1,0 +1,51 @@
+{
+  "source": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed",
+  "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+  "infill": {
+    "equal": true,
+    "input": [
+      750,
+      9334,
+      2075,
+      982,
+      262,
+      470,
+      220,
+      151665,
+      151665,
+      151665,
+      151665,
+      151665,
+      151665,
+      151665,
+      151665,
+      198,
+      2207,
+      9334,
+      7,
+      18,
+      15348,
+      24
+    ],
+    "output": [
+      16,
+      271,
+      2,
+      220,
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "batch": [
+    true,
+    true
+  ],
+  "chunk_probability_max_error": 2.5033950805664062e-06,
+  "argmax_disagreements": 0,
+  "positions": 22,
+  "cache_max_delta": 3.3125,
+  "cache_mean_delta": 0.28498169779777527,
+  "cache_argmax_changes": 0
+}

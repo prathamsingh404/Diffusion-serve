@@ -200,7 +200,7 @@ def execute(a, rs):
             validation_ms=(perf_counter() - validation) * 1000,
             peak=torch.cuda.max_memory_allocated() if x.is_cuda else 0,
             reserved_peak=torch.cuda.max_memory_reserved() if x.is_cuda else 0,
-            calls=len(timers) + (refreshes if o.cache == "exact" else 0),
+            calls=len(timers) + (refreshes if s.block and o.cache != "none" else 0),
             cache_hits=hits,
             cache_refreshes=refreshes,
             cache_bytes=cache_bytes,

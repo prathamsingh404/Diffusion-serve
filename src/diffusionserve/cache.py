@@ -16,6 +16,8 @@ class Prefix:
 
     def forward(self, a, x, mask, pos):
         mode = self.o.cache
+        if mode == "upstream":
+            mode = "exact" if a.spec.block else "none"
         if mode == "none":
             return a.forward(x, mask, pos).last_hidden_state, 0, False
         cut = self.start
@@ -27,7 +29,10 @@ class Prefix:
             self.age = 0
             width = cut if mode == "exact" else x.shape[1]
             out = a.forward(
-                x[:, :width], mask[:, :, :width, :width], pos[:, :width], cache=True
+                x[:, :width],
+                mask[:, :, :width, :width].contiguous(),
+                pos[:, :width],
+                cache=True,
             )
             self.kv = out.past_key_values
             self.kv.crop(cut)

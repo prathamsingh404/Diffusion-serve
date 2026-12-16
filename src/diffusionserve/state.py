@@ -30,14 +30,15 @@ class Options:
     projection: str = "dense"
     chunk: int = 16384
 
-    cache: str = "none"
+    cache: str = "upstream"
     refresh: int = 4
 
     def validate(self, s):
         if (
             self.refresh < 1
-            or self.cache not in ("none", "exact" if s.block else "approximate")
-            or (s.device == "cpu" and self.cache != "none")
+            or self.cache
+            not in ("upstream", "none", "exact" if s.block else "approximate")
+            or (s.device == "cpu" and self.cache not in ("none", "upstream"))
         ):
             raise ValueError("unsupported cache")
         if (
