@@ -30,7 +30,16 @@ class Options:
     projection: str = "dense"
     chunk: int = 16384
 
+    cache: str = "none"
+    refresh: int = 4
+
     def validate(self, s):
+        if (
+            self.refresh < 1
+            or self.cache not in ("none", "exact" if s.block else "approximate")
+            or (s.device == "cpu" and self.cache != "none")
+        ):
+            raise ValueError("unsupported cache")
         if (
             self.projection not in ("dense", "stable", "selective", "chunked", "hybrid")
             or self.chunk < 1

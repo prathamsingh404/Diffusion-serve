@@ -1,0 +1,9 @@
+model: tiny-a2d-mdlm
+dataset: configs/workloads/tasks.yaml
+seed: 42
+length: 32
+repeats: 3
+evaluation_only: true
+policies:
+  reference: {steps: 8}
+  reduced: {steps: 4}

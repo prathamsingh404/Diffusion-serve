@@ -5,6 +5,7 @@ from time import perf_counter
 
 import torch
 
+from .cache import Prefix, restore
 from .memory import Guard, guarded
 from .models import attention
 from .policies import select
@@ -78,6 +79,7 @@ def execute(a, rs):
     blocks = math.ceil(n / o.block)
     per = math.ceil(o.steps / blocks)
     done = [False] * b
+    refreshes = hits = cache_bytes = 0
     for block in range(blocks):
         offset = block * o.block
         width = min(o.block, n - offset)
@@ -87,6 +89,7 @@ def execute(a, rs):
             active[i, start + offset : start + offset + width] = True
         last = streak_prev = None
         resolved = set()
+        cache = Prefix(o, min(starts) + offset)
         for k in transfers(width, per):
             rows = [
                 i
@@ -101,10 +104,14 @@ def execute(a, rs):
             timer = Timer(s.device, o.trace != "off")
             timers.append(timer)
             t = timer.mark()
-            out = a.forward(x[:, :limit], mask[:, :, :limit, :limit], pos[:, :limit])
+            hidden, cut, refreshed = cache.forward(
+                a, x[:, :limit], mask[:, :, :limit, :limit], pos[:, :limit]
+            )
             t = timer.add("backbone_ms", t)
             eligible = active[:, :limit] & x[:, :limit].eq(s.mask)
-            pred, conf, rank = reduce_head(a, out.last_hidden_state, eligible, o)
+            pred, conf, rank = restore(
+                reduce_head(a, hidden, eligible[:, cut:], o), cut
+            )
             streak = None
             if o.policy == "stability":
                 streak = (
@@ -115,7 +122,7 @@ def execute(a, rs):
                 last, streak_prev = pred, streak
             if not torch.isfinite(conf).all():
                 raise FloatingPointError("nonfinite output")
-            del out
+            del hidden
 
             t = timer.add("projection_confidence_ms", t)
             for i in rows:
@@ -158,7 +165,12 @@ def execute(a, rs):
                     previous[i],
                     s.mask,
                 )
+                if r.trace:
+                    r.trace[-1].update(cache_refresh=refreshed, cache_bytes=cache.bytes)
                 t = timer.mark()
+        refreshes += cache.refreshes
+        hits += cache.hits
+        cache_bytes = max(cache.bytes, cache_bytes)
         for i, r in enumerate(rs):
             if (s.block or o.policy == "adaptive") and s.eos in x[i, prefix:limit]:
                 done[i] = True
@@ -188,7 +200,10 @@ def execute(a, rs):
             validation_ms=(perf_counter() - validation) * 1000,
             peak=torch.cuda.max_memory_allocated() if x.is_cuda else 0,
             reserved_peak=torch.cuda.max_memory_reserved() if x.is_cuda else 0,
-            calls=len(timers),
+            calls=len(timers) + (refreshes if o.cache == "exact" else 0),
+            cache_hits=hits,
+            cache_refreshes=refreshes,
+            cache_bytes=cache_bytes,
             actual=len(visible),
             steps=r.step,
             total_ms=(perf_counter() - r.arrival) * 1000,

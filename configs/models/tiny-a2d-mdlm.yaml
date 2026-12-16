@@ -1,4 +1,4 @@
-approximate_cache: false
+approximate_cache: true
 arch: mdlm
 attention: bidirectional
 batch: true

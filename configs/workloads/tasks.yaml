@@ -1,0 +1,6 @@
+- {split: development, task: qa, prompt: "Only a number. Compute 1+1.", expected: "2"}
+- {split: test, task: code, prompt: "Write a Python function named inc that adds one. Output only Python.", expected: inc}
+- {split: test, task: infill, prompt: "def square(x):\n    return ", suffix: "\n\nassert square(2) == 4", expected: "x * x"}
+- {split: test, task: completion, prompt: "Complete this phrase with one word only. The capital of Italy is", expected: "Rome"}
+- {split: test, task: qa, prompt: "Answer only with a number. What is 2 + 5?", expected: "7"}
+- {split: test, task: json, prompt: "Return only JSON with key y and value 9.", expected: {y: 9}}

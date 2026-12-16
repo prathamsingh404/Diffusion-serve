@@ -1,0 +1,16 @@
+model: tiny-a2d-mdlm
+dataset: configs/workloads/ablation.yaml
+seed: 42
+length: 16
+repeats: 3
+evaluation_only: true
+policies:
+  reference: {steps: 4}
+  selective: {steps: 4, projection: selective}
+  chunked: {steps: 4, projection: chunked}
+  hybrid: {steps: 4, projection: hybrid}
+  stable_reduction: {steps: 4, projection: stable}
+  periodic_2: {steps: 4, cache: approximate, refresh: 2}
+  periodic_4: {steps: 4, cache: approximate, refresh: 4}
+  off_trace: {steps: 4, trace: "off"}
+  detailed_trace: {steps: 4, trace: detailed}

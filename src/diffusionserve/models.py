@@ -38,7 +38,7 @@ class Spec:
             "steps": True,
             "block_sizes": [32] if self.block else "positive",
             "exact_cache": self.block,
-            "approximate_cache": False,
+            "approximate_cache": not self.block,
             "variable_length": self.block,
             "batch": True,
             "hidden_states": True,
