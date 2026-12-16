@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffusionserve"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.10", "transformers==4.57.0", "safetensors", "numpy", "pyyaml", "psutil"]
+
+[project.optional-dependencies]
+dev = ["pytest","hypothesis","ruff","httpx","mypy"]
+bench = ["pandas","matplotlib","nvidia-ml-py"]
+serve = ["fastapi","uvicorn"]
+
+[project.scripts]
+diffserve = "diffusionserve.cli:main"
+diffusion-serve = "diffusionserve.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+markers = ["gpu: real CUDA checkpoint required"]
+[tool.ruff]
+target-version = "py311"
+

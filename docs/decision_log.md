@@ -1,2 +1,3 @@
 # Decisions
 Use native Windows and Python 3.11 in isolation. Follow both specifications, using the longer document for phase numbering. Keep both CLI spellings. Pin upstream inference sources without installing training services.
+Switched primary tests to Python 3.13 with cached CUDA 13.0 torch 2.13.0 while 3.11 wheel downloaded. Transformers 4.57.0 is yanked for packaging but pinned by dLLM. Test actual wheel behavior.
