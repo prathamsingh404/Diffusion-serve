@@ -58,15 +58,27 @@ def fetch(key):
         if path.exists() and valid(path):
             return
         tmp = path.with_suffix(path.suffix + ".partial")
-        with requests.get(
-            f"https://huggingface.co/{model}/resolve/{rev}/{f}",
-            stream=True,
-            timeout=120,
-        ) as res:
-            res.raise_for_status()
-            with tmp.open("wb") as handle:
-                for chunk in res.iter_content(1048576):
-                    handle.write(chunk)
+        for attempt in range(5):
+            offset = tmp.stat().st_size if tmp.exists() else 0
+            if offset >= entry["size"]:
+                offset = 0
+            try:
+                with requests.get(
+                    f"https://huggingface.co/{model}/resolve/{rev}/{f}?download=true&attempt={attempt}",
+                    headers={"Range": f"bytes={offset}-"} if offset else {},
+                    stream=True,
+                    timeout=90,
+                ) as res:
+                    res.raise_for_status()
+                    with tmp.open(
+                        "ab" if offset and res.status_code == 206 else "wb"
+                    ) as handle:
+                        for chunk in res.iter_content(1048576):
+                            handle.write(chunk)
+                break
+            except requests.RequestException:
+                if attempt == 4:
+                    raise
         if not valid(tmp):
             raise ValueError(f"checksum mismatch {f}")
         os.replace(tmp, path)

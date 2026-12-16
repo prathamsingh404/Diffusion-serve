@@ -13,3 +13,5 @@ scripts/reference.py loads the trained Coder MDLM using unmodified pinned dLLM Q
 ## Phase 2 · Tested · PASS for adapter contracts
 models.py and configs/models use Transformers 4.57 Qwen2 explicit attention dictionary after reviewing installed forward and dLLM. CPU 3/3 including mask, registry and token failures. Untied diagnostic loads 630,167,424 parameters but did not repair the displayed output. Keep original tying. Full numerical gate follows.
 Architecture review 0–2: retain a single reviewed checkpoint family and a CPU fixture. No reason to load training dependencies or assume all adaptations are equivalent. Matrix dates still current.
+## Phase 3 · Tested MDLM · PASS
+engine.py and tests/test_engine.py compare all steps in three MDLM histories. 12 passed with RUN_GPU=1 and BD3 deselected during a CDN failure. Exact match, immutable CPU suffix and cancellation passed. BD3 remains separately gated. Greedy only. Schedule follows dLLM samplers/utils.py, not the older card remainder rule.
