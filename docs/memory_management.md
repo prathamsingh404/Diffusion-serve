@@ -1,0 +1,6 @@
+# Admission and recovery
+All internal sizes use bytes. A dense B × T × V head in BF16 requires 2BTV bytes. The estimate adds activations, attention workspace, a probability allowance, optional KV and temporary buffers. The coefficients in memory.estimate target this 24-layer architecture and intentionally allow a dense attention fallback. No guarantee extends to an unknown backend.
+
+Available incremental capacity is the smaller of budget minus live allocation and CUDA free plus inactive PyTorch reservations. Subtract the margin and outstanding reservations. Model residency is already live. Inactive memory may be fragmented. Driver allocations and other applications can change the bound. Profiles bracket lengths within a batch size. Outside coverage the analytical estimate is used. Nearest neighbor is an evaluation baseline. The default 0.35 GiB margin is a heuristic. It was not fitted to held-out data.
+
+Snapshots include NVML when available on device zero. Allocator high-water counters cover PyTorch allocations. NVML samples are not device peaks. Software budget replay uses measured peaks only for admitted shapes. Rejected shapes have unknown feasibility. A recoverable OOM permits one retry per row from a failed batch, preserving precision, length and policy. Pending tensor references unwind first. No automatic process restart or forced OOM trial.
