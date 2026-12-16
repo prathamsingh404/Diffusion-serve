@@ -1,0 +1,11 @@
+model: tiny-a2d-bd3lm
+dataset: configs/workloads/pilot.yaml
+seed: 42
+length: 16
+repeats: 3
+evaluation_only: true
+policies:
+  reference: {steps: 16}
+  uncached: {steps: 16, cache: none}
+  adaptive: {steps: 8, policy: adaptive, threshold: 0.8}
+  rank: {steps: 4, policy: rank}
