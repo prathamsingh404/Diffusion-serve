@@ -1,0 +1,4 @@
+# Local contribution proposal
+Target [dLLM](https://github.com/ZHZisZZ/dllm) at ca176752fbceec49c6b4777a2c18ae88e4eb10ed. README and scripts/tests conventions inspected on 2026-12-16. No dedicated CONTRIBUTING file found. [Issue 10](https://github.com/ZHZisZZ/dllm/issues/10) discusses schedule differences. [PR 53](https://github.com/ZHZisZZ/dllm/pull/53) documents helpers. Existing tests check shape, type and an upper bound. This small CPU test adds conservation, empty rows, compaction and overspecified budgets. It does not allege a bug. Recheck open changes before proposing.
+
+Apply transfer.patch at the pinned checkout using git apply, then run pytest scripts/tests/test_transfer_conservation.py. The identical standalone source is included for inspection. No upstream issue or pull request has been sent.
