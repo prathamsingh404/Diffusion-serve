@@ -1,0 +1,34 @@
+{
+  "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+  "target": 1024,
+  "length": 256,
+  "batch": 4,
+  "rep": 2,
+  "tokenization_ms": 2.3344999999608262,
+  "prompt_tokens": 768,
+  "requested": 256,
+  "before": {
+    "rss": 1799983104,
+    "free": 3850371072,
+    "device_used": 4667998208,
+    "allocated": 1029876224,
+    "reserved": 3531603968,
+    "nvml_used": 4324294656,
+    "temperature": 76,
+    "watts": 77.562
+  },
+  "estimate": {
+    "logits": 1244659712,
+    "probability": 2489319424,
+    "activations": 178257920,
+    "attention": 251658240,
+    "temporary": 2556428288,
+    "cache": 0
+  },
+  "predicted": 6720323584,
+  "weights": 988065536,
+  "total": 1024,
+  "admission": "reject",
+  "status": "REJECTED",
+  "reason": "budget"
+}

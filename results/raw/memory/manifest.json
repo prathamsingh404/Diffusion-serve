@@ -1,0 +1,38 @@
+{
+  "config": {
+    "model": "tiny-a2d-mdlm",
+    "sequence": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "generation": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "batch": [
+      1,
+      2,
+      4
+    ],
+    "heldout": [
+      256,
+      1024
+    ],
+    "repeats": 3,
+    "steps": 2,
+    "budget": 7,
+    "limits": [
+      1.25,
+      2,
+      4,
+      6,
+      7
+    ],
+    "timeout": 900
+  },
+  "status": "completed"
+}

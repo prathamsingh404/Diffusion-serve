@@ -1,0 +1,166 @@
+{
+  "attempts": 117,
+  "completed": 105,
+  "rejected": 12,
+  "heldout": 51,
+  "analytic": {
+    "mae": 1105027011.764706,
+    "relative": 1.7892788167614546,
+    "worst_under": 0,
+    "p95_under": 0.0
+  },
+  "nearest": {
+    "mae": 317834691.7647059,
+    "relative": 0.49845263372253773,
+    "worst_under": 628398592,
+    "p95_under": 628398336.0
+  },
+  "conservative": {
+    "mae": 1105027011.764706,
+    "relative": 1.7892788167614546,
+    "worst_under": 0,
+    "p95_under": 0.0
+  },
+  "offline_budget_replay": [
+    {
+      "mode": "none",
+      "budget": 1.25,
+      "admitted": 51,
+      "false_safe": 42,
+      "false_reject": 0
+    },
+    {
+      "mode": "fixed",
+      "budget": 1.25,
+      "admitted": 39,
+      "false_safe": 30,
+      "false_reject": 0
+    },
+    {
+      "mode": "analytic",
+      "budget": 1.25,
+      "admitted": 0,
+      "false_safe": 0,
+      "false_reject": 9
+    },
+    {
+      "mode": "conservative",
+      "budget": 1.25,
+      "admitted": 0,
+      "false_safe": 0,
+      "false_reject": 9
+    },
+    {
+      "mode": "none",
+      "budget": 2,
+      "admitted": 51,
+      "false_safe": 12,
+      "false_reject": 0
+    },
+    {
+      "mode": "fixed",
+      "budget": 2,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "analytic",
+      "budget": 2,
+      "admitted": 9,
+      "false_safe": 0,
+      "false_reject": 30
+    },
+    {
+      "mode": "conservative",
+      "budget": 2,
+      "admitted": 9,
+      "false_safe": 0,
+      "false_reject": 30
+    },
+    {
+      "mode": "none",
+      "budget": 4,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "fixed",
+      "budget": 4,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 12
+    },
+    {
+      "mode": "analytic",
+      "budget": 4,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 12
+    },
+    {
+      "mode": "conservative",
+      "budget": 4,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 12
+    },
+    {
+      "mode": "none",
+      "budget": 6,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "fixed",
+      "budget": 6,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 12
+    },
+    {
+      "mode": "analytic",
+      "budget": 6,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "conservative",
+      "budget": 6,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "none",
+      "budget": 7,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "fixed",
+      "budget": 7,
+      "admitted": 39,
+      "false_safe": 0,
+      "false_reject": 12
+    },
+    {
+      "mode": "analytic",
+      "budget": 7,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    },
+    {
+      "mode": "conservative",
+      "budget": 7,
+      "admitted": 51,
+      "false_safe": 0,
+      "false_reject": 0
+    }
+  ]
+}
