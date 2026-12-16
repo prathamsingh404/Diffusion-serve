@@ -1,0 +1,13 @@
+id: E02_memory_scaling
+question: "How does allocation scale?"
+config: configs/experiments/memory.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "Repeated token shape sweep"
+seed: 42
+environment: results/hardware.json
+command: "diffserve profile-memory --config configs/experiments/memory.yaml --run-dir runs/E02_memory_scaling"
+raw: results/raw/memory
+processed: results/raw/memory/analysis.json
+status: completed
+errors: docs/implementation_status.md
+methodology: "117 attempts including 12 rejections."

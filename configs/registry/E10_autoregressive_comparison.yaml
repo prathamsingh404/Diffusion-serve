@@ -1,0 +1,13 @@
+id: E10_autoregressive_comparison
+question: "How do matched AR controls compare?"
+config: configs/experiments/coder.yaml
+revision: ea3f2471cf1b1f0db85067f1ef93848e38e88c25
+dataset: "pilot.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve benchmark --config configs/experiments/coder.yaml --run-dir runs/E10_autoregressive_comparison"
+raw: results/raw/coder
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Also raw/ar. Different session timing."

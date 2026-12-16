@@ -1,0 +1,13 @@
+id: E11_cross_workload_generalization
+question: "Does rank transfer to another length or model?"
+config: configs/experiments/transfer.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "pilot.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve benchmark --config configs/experiments/transfer.yaml --run-dir runs/E11_cross_workload_generalization"
+raw: results/raw/transfer
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Also raw/block. No strict success."

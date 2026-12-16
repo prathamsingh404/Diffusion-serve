@@ -1,0 +1,13 @@
+id: E06_quality_calibration
+question: "Does the chosen policy meet the floor?"
+config: configs/experiments/calibration.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "pilot.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve calibrate --config configs/experiments/calibration.yaml --run-dir runs/E06_quality_calibration"
+raw: results/raw/pilot
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Separate calibration and test rows. Floor missed."

@@ -1,0 +1,13 @@
+id: E04_admission_control
+question: "How many successful shapes would be denied?"
+config: configs/experiments/memory.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "Held-out memory rows"
+seed: 42
+environment: results/hardware.json
+command: "diffserve profile-memory --config configs/experiments/memory.yaml --run-dir runs/E04_admission_control"
+raw: results/raw/memory
+processed: results/raw/memory/analysis.json
+status: completed
+errors: docs/implementation_status.md
+methodology: "Offline budget replay. No physical OOM."

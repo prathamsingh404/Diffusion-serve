@@ -1,0 +1,13 @@
+id: E12_final_ablation
+question: "How do trace and reduction modes change cost?"
+config: configs/experiments/ablation.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "ablation.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve benchmark --config configs/experiments/ablation.yaml --run-dir runs/E12_final_ablation"
+raw: results/raw/ablation
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Three repeats, two prompts. See also tasks and code-final."

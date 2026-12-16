@@ -1,0 +1,13 @@
+id: E05_confidence_decoding
+question: "How do seven policies compare?"
+config: configs/experiments/calibration.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "pilot.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve calibrate --config configs/experiments/calibration.yaml --run-dir runs/E05_confidence_decoding"
+raw: results/raw/pilot
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Four test prompts. No strict successes."

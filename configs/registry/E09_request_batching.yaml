@@ -1,0 +1,13 @@
+id: E09_request_batching
+question: "How do bursts affect completion?"
+config: configs/experiments/queue.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "Seeded timing generator"
+seed: 42
+environment: results/hardware.json
+command: "python scripts/queue_bench.py runs/queue"
+raw: results/raw/queue
+processed: results/processed/queue.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "30 trials. Deadlines counted."

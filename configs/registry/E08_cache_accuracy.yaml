@@ -1,0 +1,13 @@
+id: E08_cache_accuracy
+question: "Can prefix reuse change outputs?"
+config: configs/experiments/ablation.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "ablation.yaml"
+seed: 42
+environment: results/hardware.json
+command: "diffserve benchmark --config configs/experiments/ablation.yaml --run-dir runs/E08_cache_accuracy"
+raw: results/raw/ablation
+processed: results/processed/summary.csv
+status: completed
+errors: docs/implementation_status.md
+methodology: "Two approximate intervals. Also see raw/block."

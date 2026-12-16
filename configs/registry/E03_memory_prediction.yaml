@@ -1,0 +1,13 @@
+id: E03_memory_prediction
+question: "How large are held-out forecast errors?"
+config: configs/experiments/memory.yaml
+revision: a284e895a6248256baf2f60502e54aba61b24c1a
+dataset: "Admitted shapes only"
+seed: 42
+environment: results/hardware.json
+command: "diffserve profile-memory --config configs/experiments/memory.yaml --run-dir runs/E03_memory_prediction"
+raw: results/raw/memory
+processed: results/raw/memory/analysis.json
+status: completed
+errors: docs/implementation_status.md
+methodology: "Hold out sequence lengths 256 and 1024."

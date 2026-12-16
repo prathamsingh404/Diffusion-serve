@@ -1,0 +1,13 @@
+id: E01_reference_model_correctness
+question: "Do committed positions match upstream?"
+config: null
+revision: [a284e895a6248256baf2f60502e54aba61b24c1a, 4bcf3a00ba6ec28d9cf9c3ebc4a5a5dc01c6023c]
+dataset: "Three prompts per architecture and native infill"
+seed: 42
+environment: results/hardware.json
+command: "python scripts/verify.py"
+raw: results/checks.json
+processed: results/checks.json
+status: completed
+errors: docs/implementation_status.md
+methodology: "Initial uncached BD3 mismatch. Upstream cache paths pass."

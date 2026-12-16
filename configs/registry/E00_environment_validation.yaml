@@ -1,0 +1,13 @@
+id: E00_environment_validation
+question: "Does the wheel execute on SM120?"
+config: null
+revision: null
+dataset: "No prompts"
+seed: null
+environment: results/hardware.json
+command: "diffserve doctor"
+raw: results/hardware.json
+processed: results/hardware.json
+status: completed
+errors: docs/implementation_status.md
+methodology: "FP16 and BF16 probes. Forced Flash failed."
