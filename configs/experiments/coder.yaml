@@ -1,0 +1,8 @@
+model: coder
+dataset: configs/workloads/pilot.yaml
+seed: 42
+repeats: 3
+length: 16
+policies:
+  coder: {}
+

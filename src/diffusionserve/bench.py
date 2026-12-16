@@ -24,10 +24,13 @@ from .state import Options, Request
 class AR:
     revision = "7ae557604adf67be50417f59c2c2f167def9a775"
 
-    def __init__(self):
+    def __init__(self, coder=False):
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.name = "Qwen/Qwen2.5-0.5B-Instruct"
+        if coder:
+            self.revision = "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+            self.name = str(Path(".weights", self.revision))
         self.tok = AutoTokenizer.from_pretrained(
             self.name, revision=self.revision, trust_remote_code=False
         )
@@ -140,10 +143,10 @@ def run(config, directory):
         ).stdout.strip(),
     }
     save(root / "manifest.json", manifest)
-    ar = cfg["model"] == "ar"
+    ar = cfg["model"] in ("ar", "coder")
     try:
         start = perf_counter()
-        a = AR() if ar else Adapter(cfg["model"])
+        a = AR(cfg["model"] == "coder") if ar else Adapter(cfg["model"])
         manifest.update(load_ms=(perf_counter() - start) * 1000, weights=a.weights)
         n = cfg["length"]
 
