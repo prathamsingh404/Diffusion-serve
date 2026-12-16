@@ -22,3 +22,9 @@ memory.py, profile.py and tests/test_guard.py. 15 CPU tests passed, including in
 Architecture review 3–5: preserve architecture masks, benchmark without detailed tracing. NVML readings are snapshots. Retain explicit headroom for allocator uncertainty. No change to hypotheses or reference identity.
 ## Phase 6 · Tested · PASS for software
 policies.py uses stable float reductions and forced progress. Threshold and stability expand a scheduled minimum. CPU checks 22 passed including saturated logits and all MDLM modes. Compare real task scores in the pilot. BD3 is restricted to the documented 32 positions.
+## Phase 7 · Tested · PASS for selection mechanics, quality target missed
+quality.py and bench.py. Split integrity, frontier and rejection tests passed. Pilot used 84 calibration and 84 held-out runs. None of seven settings solved any of four test prompts exactly. The calibrated QA choice failed to generalize. Reference fallback also failed JSON. See raw/pilot, no per-request guarantee.
+## Phase 8 · Tested
+projection.py applies the actual final head, float32 reductions and gather/scatter. 29 CPU tests passed including half and BF16. Numerical and integrated GPU comparison follows.
+## Phase 9 · Implemented
+cache.py scopes state to one active block and copies prior KV before mutation per dLLM. CPU suite 30 passed. Exact trained block parity still blocked by download failure. Test approximate MDLM cache separately.

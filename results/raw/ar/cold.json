@@ -1,0 +1,27 @@
+{
+  "text": "Two plus one equals three.",
+  "output": [
+    11613,
+    5519,
+    825,
+    16819,
+    2326,
+    13,
+    151645
+  ],
+  "ms": 3200.0090000001364,
+  "peak": 1032527872,
+  "actual": 6,
+  "calls": 7,
+  "tokens": 35,
+  "status": "COMPLETED",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "correct": false,
+  "f1": 0.0,
+  "empty": false,
+  "name": "ar",
+  "case": 0,
+  "split": "development",
+  "task": "qa",
+  "length": 16
+}

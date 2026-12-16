@@ -1,0 +1,182 @@
+[
+  {
+    "case": 5,
+    "rule": "reference",
+    "task": "json",
+    "choice": "reference",
+    "fallback": null,
+    "success": 0,
+    "ms": 1009.3159999999747
+  },
+  {
+    "case": 5,
+    "rule": "global",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1009.3159999999747
+  },
+  {
+    "case": 5,
+    "rule": "task",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1009.3159999999747
+  },
+  {
+    "case": 5,
+    "rule": "conservative",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1009.3159999999747
+  },
+  {
+    "case": 5,
+    "rule": "oracle",
+    "task": "json",
+    "choice": "rank",
+    "fallback": null,
+    "success": 0,
+    "ms": 275.3363666667307
+  },
+  {
+    "case": 6,
+    "rule": "reference",
+    "task": "json",
+    "choice": "reference",
+    "fallback": null,
+    "success": 0,
+    "ms": 1053.0031999999967
+  },
+  {
+    "case": 6,
+    "rule": "global",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1053.0031999999967
+  },
+  {
+    "case": 6,
+    "rule": "task",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1053.0031999999967
+  },
+  {
+    "case": 6,
+    "rule": "conservative",
+    "task": "json",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1053.0031999999967
+  },
+  {
+    "case": 6,
+    "rule": "oracle",
+    "task": "json",
+    "choice": "reduced",
+    "fallback": null,
+    "success": 0,
+    "ms": 305.8445333332808
+  },
+  {
+    "case": 7,
+    "rule": "reference",
+    "task": "qa",
+    "choice": "reference",
+    "fallback": null,
+    "success": 0,
+    "ms": 1174.9386666667003
+  },
+  {
+    "case": 7,
+    "rule": "global",
+    "task": "qa",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1174.9386666667003
+  },
+  {
+    "case": 7,
+    "rule": "task",
+    "task": "qa",
+    "choice": "rank",
+    "fallback": null,
+    "success": 0,
+    "ms": 330.09413333365956
+  },
+  {
+    "case": 7,
+    "rule": "conservative",
+    "task": "qa",
+    "choice": "rank",
+    "fallback": null,
+    "success": 0,
+    "ms": 330.09413333365956
+  },
+  {
+    "case": 7,
+    "rule": "oracle",
+    "task": "qa",
+    "choice": "reduced",
+    "fallback": null,
+    "success": 0,
+    "ms": 260.56483333347086
+  },
+  {
+    "case": 8,
+    "rule": "reference",
+    "task": "qa",
+    "choice": "reference",
+    "fallback": null,
+    "success": 0,
+    "ms": 1015.5900333332587
+  },
+  {
+    "case": 8,
+    "rule": "global",
+    "task": "qa",
+    "choice": "reference",
+    "fallback": "infeasible",
+    "success": 0,
+    "ms": 1015.5900333332587
+  },
+  {
+    "case": 8,
+    "rule": "task",
+    "task": "qa",
+    "choice": "rank",
+    "fallback": null,
+    "success": 0,
+    "ms": 316.80580000011105
+  },
+  {
+    "case": 8,
+    "rule": "conservative",
+    "task": "qa",
+    "choice": "rank",
+    "fallback": null,
+    "success": 0,
+    "ms": 316.80580000011105
+  },
+  {
+    "case": 8,
+    "rule": "oracle",
+    "task": "qa",
+    "choice": "reduced",
+    "fallback": null,
+    "success": 0,
+    "ms": 289.3348666669529
+  }
+]
