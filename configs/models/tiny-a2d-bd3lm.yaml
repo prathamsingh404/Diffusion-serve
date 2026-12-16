@@ -1,0 +1,26 @@
+approximate_cache: false
+arch: bd3lm
+attention: block-causal
+batch: true
+block_diffusion: true
+block_sizes:
+- 32
+context: 32768
+device: cuda
+eos: 151645
+exact_cache: true
+full_sequence: false
+hidden_states: true
+infilling: false
+key: tiny-a2d-bd3lm
+mask: 151665
+model: dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-bd3lm-v0.1
+pad: 151643
+precision: bfloat16
+revision: 4bcf3a00ba6ec28d9cf9c3ebc4a5a5dc01c6023c
+sampler: reference
+selective: false
+steps: true
+tokenizer: dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-bd3lm-v0.1
+variable_length: true
+vocab: 151936
