@@ -136,7 +136,7 @@ def create_app(a, key="tiny-a2d-mdlm", capacity=32, budget=7, table=()):
             raise HTTPException(503, "worker unavailable")
         if body.model != key:
             raise HTTPException(400, "model not resident")
-        if infill != bool(body.suffix) or (infill and a.spec.block):
+        if infill != (body.suffix is not None) or (infill and a.spec.block):
             raise HTTPException(400, "invalid infill context")
         try:
             options, fallback = select_options(

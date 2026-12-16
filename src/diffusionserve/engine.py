@@ -21,7 +21,7 @@ def generate(adapter, requests, guard=None):
         for r in requests:
             if r.status != "QUEUED":
                 raise ValueError("request already consumed")
-            if r.check():
+            if r.check() and not r.metrics.pop("prepared", False):
                 r.prepare(adapter)
         live = [r for r in requests if r.status == "QUEUED"]
         if live:
@@ -79,6 +79,7 @@ def execute(a, rs):
     blocks = math.ceil(n / o.block)
     per = math.ceil(o.steps / blocks)
     done = [False] * b
+    ends = [n] * b
     refreshes = hits = cache_bytes = 0
     for block in range(blocks):
         offset = block * o.block
@@ -173,6 +174,8 @@ def execute(a, rs):
         cache_bytes = max(cache.bytes, cache_bytes)
         for i, r in enumerate(rs):
             if (s.block or o.policy == "adaptive") and s.eos in x[i, prefix:limit]:
+                if not done[i]:
+                    ends[i] = offset + width
                 done[i] = True
         for r in rs:
             if "first_block_ms" not in r.metrics:
@@ -183,7 +186,7 @@ def execute(a, rs):
         if r.status != "DENOISING" or not r.check():
             continue
         start = starts[i]
-        ids = x[i, start : min(limit, start + n)].tolist()
+        ids = x[i, start : min(limit, start + ends[i])].tolist()
         if s.mask in ids:
             r.reason = "unresolved masks"
             r.move("INCOMPLETE")
@@ -197,6 +200,8 @@ def execute(a, rs):
         visible = ids[: ids.index(s.eos)] if s.eos in ids else ids
         r.text = a.decode(visible)
         r.metrics.update(
+            committed=len(ids),
+            first_stable_ms=(perf_counter() - started) * 1000,
             validation_ms=(perf_counter() - validation) * 1000,
             peak=torch.cuda.max_memory_allocated() if x.is_cuda else 0,
             reserved_peak=torch.cuda.max_memory_reserved() if x.is_cuda else 0,

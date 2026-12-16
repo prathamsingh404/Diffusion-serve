@@ -40,6 +40,7 @@ class Scheduler:
         if not r.check():
             return
         r.prepare(self.adapter)
+        r.metrics["prepared"] = True
         length = len(r.ids) + len(r.tail) + r.options.length
         r.metrics.update(
             cost=length * r.options.steps,

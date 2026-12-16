@@ -1,0 +1,111 @@
+{
+  "health": {
+    "ready": true
+  },
+  "v1/models": [
+    "tiny-a2d-mdlm"
+  ],
+  "v1/capabilities": {
+    "arch": "mdlm",
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "mask": 151665,
+    "eos": 151645,
+    "pad": 151643,
+    "context": 32768,
+    "vocab": 151936,
+    "device": "cuda",
+    "precision": "bfloat16",
+    "model": "dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1",
+    "tokenizer": "dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1",
+    "sampler": "reference",
+    "attention": "bidirectional",
+    "full_sequence": true,
+    "block_diffusion": false,
+    "infilling": true,
+    "steps": true,
+    "block_sizes": "positive",
+    "exact_cache": false,
+    "approximate_cache": true,
+    "variable_length": false,
+    "batch": true,
+    "hidden_states": true,
+    "selective": true
+  },
+  "v1/runtime/status": {
+    "queued": 0,
+    "capacity": 32,
+    "budget_gib": 7,
+    "ready": true
+  },
+  "generate": {
+    "request_id": "e98f56bf665a411db9004f72da798cec",
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "output": "9",
+    "status": "COMPLETED",
+    "reason": "eos",
+    "actual_length": 1,
+    "requested_policy": "auto",
+    "executed_policy": "rank",
+    "fallback": null,
+    "metrics": {
+      "tokenization_ms": 0.6352999989758246,
+      "wait_ms": 40.81909999877098,
+      "queue_ms": 53.9427000003343,
+      "first_block_ms": 4001.4450999988185,
+      "first_stable_ms": 4109.950300000492,
+      "validation_ms": 108.19249999985914,
+      "peak": 1120585728,
+      "calls": 4,
+      "steps": 4,
+      "total_ms": 4164.98219999994,
+      "backbone_ms": 2218.2425956726074,
+      "projection_confidence_ms": 556.293297290802,
+      "sampling_ms": 446.98170003294945,
+      "forward_ms": 2774.5358929634094
+    },
+    "error": null
+  },
+  "infilling": {
+    "request_id": "a8d7ba2ff990421f97e0e4e1c279e9ee",
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "output": "1.11",
+    "status": "COMPLETED",
+    "reason": "length",
+    "actual_length": 4,
+    "requested_policy": "reference",
+    "executed_policy": "reference",
+    "fallback": null,
+    "metrics": {
+      "tokenization_ms": 0.5271999980323017,
+      "wait_ms": 33.702000000630505,
+      "queue_ms": 50.03740000029211,
+      "first_block_ms": 583.4506000028341,
+      "first_stable_ms": 584.8763000030885,
+      "validation_ms": 1.162500000646105,
+      "peak": 1034150912,
+      "calls": 4,
+      "steps": 4,
+      "total_ms": 636.3018000010925,
+      "backbone_ms": 295.4975051879883,
+      "projection_confidence_ms": 281.2700819969177,
+      "sampling_ms": 3.746816009283066,
+      "forward_ms": 576.767587184906
+    },
+    "error": null
+  },
+  "cancel": {
+    "request_id": "e1c2f96d9c584f68b909e36271691a2a",
+    "revision": "a284e895a6248256baf2f60502e54aba61b24c1a",
+    "output": null,
+    "status": "CANCELLED",
+    "reason": "cancelled",
+    "actual_length": null,
+    "requested_policy": "reference",
+    "executed_policy": "reference",
+    "fallback": null,
+    "metrics": {
+      "tokenization_ms": 0.7153999977163039
+    },
+    "error": null
+  }
+}
