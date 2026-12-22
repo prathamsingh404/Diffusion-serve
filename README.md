@@ -4,7 +4,7 @@
 
 DiffusionServe runs trained Tiny-A2D masked and block diffusion models on a single consumer GPU. It checks whether a request fits, chooses a decoding schedule from measured data when available, and records how the model arrived at the final tokens. You can use the sampler, memory model, calibration functions, trace reader and queue independently.
 
-[Technical report](research/technical_report.md) Â· [Experiment registry](docs/experiment_registry.md) Â· [Raw measurements](results/raw/) Â· [Phase reviews](docs/implementation_status.md) Â· [Known limitations](docs/limitations.md)
+[Technical report](research/technical_report.md) · [Experiment registry](docs/experiment_registry.md) · [Raw measurements](results/raw/) · [Phase reviews](docs/implementation_status.md) · [Known limitations](docs/limitations.md)
 
 ## What worked on an RTX 5050 Laptop GPU
 
@@ -219,7 +219,7 @@ The run used an RTX 5050 Laptop GPU and the Windows pins. Seed 271828 samples di
 ## Repository guide
 
 - [Source](src/diffusionserve/) includes the model contract, request state, runtime, selection, projection, memory, cache, scheduler and HTTP worker.
-- [Configuration](configs/) contains model descriptions, workloads, executable sweeps and E00â€“E12 replay records.
+- [Configuration](configs/) contains model descriptions, workloads, executable sweeps and E00–E12 replay records.
 - [Research](research/) contains the paper review, BibTeX, prior-art matrix and results. [The design notes](docs/architecture.md) explain lifecycle and batch compatibility.
 - [Results](results/) contains raw and processed observations, an offline reader and static figures. Large weights, local environments, guest binaries and temporary checkouts are intentionally excluded.
 
