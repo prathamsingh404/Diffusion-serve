@@ -215,3 +215,7 @@ The [reproduction guide](docs/reproducibility.md) covers the exact upstream samp
 Start with [AGENTS.md](AGENTS.md), [both](PROJECT_SPEC.md) [specifications](docs/PROJECT_SPEC.md), and the [ledger](docs/implementation_status.md). Include a failing regression test for a correctness change and a matched control for a speed claim. Preserve the old raw data and identify every revision and device. The [small upstream test proposal](contrib/README.md) is local only.
 
 Cite the software using [CITATION.cff](CITATION.cff) and include the Git SHA and experiment ID. Runtime code uses [Apache-2.0](LICENSE). Check [NOTICE](NOTICE) and the separate licenses for checkpoints, datasets and guest software.
+
+## Checking partial CUDA projection chunks
+
+Run `python -m pytest -q tests/test_projection.py` to compare chunked output with the dense head. The CUDA regression uses 4,099 logits in chunks of 257, leaving a partial final chunk. It checks chosen tokens separately from probability tolerances. Checkpoint parity is a separate GPU test in tests/test_engine.py.

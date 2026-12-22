@@ -27,3 +27,18 @@ def test_select():
     e = torch.rand(2, 6) > 0.3
     ids, p, _ = reduce_head(Synthetic(), h, e, Options(projection="selective"))
     assert torch.equal(ids[e], h[e].argmax(-1)) and not p[~e].any()
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float16, torch.bfloat16])
+def test_cuda_projection_partial_last_chunk(dtype):
+    if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
+        pytest.skip("BF16 unsupported")
+    with torch.random.fork_rng(), torch.inference_mode():
+        torch.manual_seed(17)
+        head = torch.nn.Linear(128, 4099, device="cuda", dtype=dtype)
+        hidden = torch.randn(97, 128, device="cuda", dtype=dtype)
+        expected, ids = head(hidden).float().softmax(-1).max(-1)
+        actual_ids, probabilities, _ = chunked(head, hidden, 257)
+        assert torch.equal(actual_ids, ids)
+        torch.testing.assert_close(probabilities, expected, atol=1e-3, rtol=0.01)
