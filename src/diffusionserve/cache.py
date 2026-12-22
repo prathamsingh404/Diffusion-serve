@@ -35,7 +35,10 @@ class Prefix:
                 cache=True,
             )
             self.kv = out.past_key_values
-            self.kv.crop(cut)
+            # DynamicCache accepts a negative removal count across both APIs.
+            # Exact prefill already ends at the boundary and needs no crop.
+            if width > cut:
+                self.kv.crop(cut - width)
             self.bytes = sum(
                 t.untyped_storage().nbytes()
                 for layer in self.kv.layers

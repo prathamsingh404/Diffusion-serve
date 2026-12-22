@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "diffusionserve"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["torch>=2.10", "transformers==4.57.0", "safetensors", "numpy", "pyyaml", "psutil"]
+dependencies = ["torch>=2.10", "transformers==5.27.1", "safetensors", "numpy", "pyyaml", "psutil"]
 
 [project.optional-dependencies]
 code = ["wasmtime==51.0.0"]

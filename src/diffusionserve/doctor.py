@@ -39,7 +39,7 @@ def doctor():
         "runtime": torch.version.cuda,
         "cuda": torch.cuda.is_available(),
         "packages": packages,
-        "model_api_match": packages["transformers"] == "4.57.0",
+        "model_api_match": packages["transformers"] == "5.27.1",
         "ram": psutil.virtual_memory().total,
         "available_ram": psutil.virtual_memory().available,
         "disk_free": shutil.disk_usage(".").free,

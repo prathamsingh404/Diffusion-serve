@@ -61,19 +61,19 @@ Both trained diffusion models loaded 494,032,768 parameters with their declared 
 
 ## Installation
 
-Use Python 3.13 for the measured setup. We also tested a built wheel with Python 3.11. Run from the repo root so model and run paths resolve consistently. Windows PowerShell examples follow.
+Use Python 3.11 for the current Windows lock. The historical performance study used Python 3.13. Run from the repo root so model and run paths resolve consistently. Windows PowerShell examples follow.
 
 ```powershell
 git clone https://github.com/prathamsingh404/Diffusion-serve.git
 Set-Location Diffusion-serve
-uv venv --python 3.13
+uv venv --python 3.11
 .\.venv\Scripts\Activate.ps1
-uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
+uv pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
 uv pip install -e ".[dev,bench,serve,code]"
 diffserve doctor
 ```
 
-For the recorded Windows dependency set, install `requirements-windows.txt` after the CUDA wheel, using `uv pip install -r requirements-windows.txt --extra-index-url https://download.pytorch.org/whl/cu130`, then install the local package with `uv pip install -e . --no-deps`. The grouped extras let you omit plotting, serving, testing and WebAssembly when unused. Transformers 4.57.0 was yanked for packaging issues. The pinned dLLM checkout uses this version and both local installations worked. Recheck the attention API and history tests before upgrading.
+For the recorded Windows dependency set, install `requirements-windows.txt` after the CUDA wheel, using `uv pip install -r requirements-windows.txt --only-binary :all:`, then install the local package with `uv pip install -e . --no-deps`. The grouped extras let you omit plotting, serving, testing and WebAssembly when unused. The runtime uses Transformers 5.27.1. Keep the historical dLLM checkout in its own environment. Both Tiny-A2D checkpoint histories were checked against the recorded references after migrating chat tokenization and cache cropping.
 
 The tested laptop reports compute capability 12.0, driver 621.40, about 8 GB of VRAM and 24 GB nominal system RAM. Check your installed architecture list, actual matmuls and attention probes. The driver maximum CUDA version and wheel runtime can differ. Forced flash SDPA was unavailable here. The runtime does not require Triton, nvcc, Docker or a separate database. See [hardware details](docs/hardware_compatibility.md).
 

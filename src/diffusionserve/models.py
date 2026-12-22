@@ -129,6 +129,7 @@ class Adapter:
             [{"role": "user", "content": text}],
             add_generation_prompt=True,
             enable_thinking=False,
+            return_dict=False,
         )
 
     def decode(self, ids):
