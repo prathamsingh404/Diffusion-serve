@@ -4,7 +4,7 @@
 
 DiffusionServe runs trained Tiny-A2D masked and block diffusion models on a single consumer GPU. It checks whether a request fits, chooses a decoding schedule from measured data when available, and records how the model arrived at the final tokens. You can use the sampler, memory model, calibration functions, trace reader and queue independently.
 
-[Technical report](research/technical_report.md) · [Experiment registry](docs/experiment_registry.md) · [Raw measurements](results/raw/) · [Phase reviews](docs/implementation_status.md) · [Known limitations](docs/limitations.md)
+[Technical report](research/technical_report.md) Â· [Experiment registry](docs/experiment_registry.md) Â· [Raw measurements](results/raw/) Â· [Phase reviews](docs/implementation_status.md) Â· [Known limitations](docs/limitations.md)
 
 ## What worked on an RTX 5050 Laptop GPU
 
@@ -199,14 +199,27 @@ diffserve benchmark --config configs/experiments/baseline.yaml --run-dir runs/ta
 diffserve report --run-dir runs/tasks
 ```
 
-Choose a new directory for each run. The local suite passed **46 tests**, including both GPU cases. The CPU selection passed 44 with two deselected. One Starlette TestClient deprecation warning remains. GitHub CI runs CPU-compatible tests. The GPU tests need both trained checkpoints. Raw files include unsuccessful results. Repeated observations of a single prompt are not new quality examples.
+Choose a new directory for each run. The Windows suite passed **50 tests**, including both GPU cases, with four warnings. GitHub CI runs CPU-compatible tests. The GPU tests need both trained checkpoints. Raw files include unsuccessful results. Repeated observations of a single prompt are not new quality examples.
 
 The [reproduction guide](docs/reproducibility.md) covers the exact upstream sampler, queue generator, separate AR controls, profiler and code experiment. Generated Python stays inside a WASI guest with a fresh store, fuel and memory limits. Do not run generated samples on the host.
+
+## Paired arithmetic probe
+
+Both Tiny-A2D checkpoints returned **0 exact answers out of 256** on a fresh set of two-digit sums. MDLM returned 184 empty strings and BD3LM returned 199. All 512 requests reached completion. The scorer compares the entire decoded response after trimming whitespace with the decimal answer. It retains special tokens that remain in the response and gives no partial credit for explanations. These results measure strict answer formatting and arithmetic together.
+
+After installing this checkout and caching both checkpoints, choose a new output file. The second command needs only Python and rejects missing, duplicated or misordered cases.
+
+```bash
+python scripts/arithmetic_probe.py arithmetic.jsonl
+python scripts/check_arithmetic.py arithmetic.jsonl
+```
+
+The run used an RTX 5050 Laptop GPU and the Windows pins. Seed 271828 samples distinct operand pairs without replacement. Both models see the same prompts in batches of four, with 32 output positions, 16 reference steps and block size 32. We did not check overlap with pretraining data.
 
 ## Repository guide
 
 - [Source](src/diffusionserve/) includes the model contract, request state, runtime, selection, projection, memory, cache, scheduler and HTTP worker.
-- [Configuration](configs/) contains model descriptions, workloads, executable sweeps and E00–E12 replay records.
+- [Configuration](configs/) contains model descriptions, workloads, executable sweeps and E00â€“E12 replay records.
 - [Research](research/) contains the paper review, BibTeX, prior-art matrix and results. [The design notes](docs/architecture.md) explain lifecycle and batch compatibility.
 - [Results](results/) contains raw and processed observations, an offline reader and static figures. Large weights, local environments, guest binaries and temporary checkouts are intentionally excluded.
 
